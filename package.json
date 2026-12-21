@@ -1,7 +1,10 @@
 {
   "dependencies": {
+    "events": "^3.3.0",
+    "eventsource": "^5.1.7",
     "fs": "^0.0.1-security",
     "http": "^0.0.1-security",
     "path": "^0.12.7"
-  }
+  },
+  "type": "module"
 }
