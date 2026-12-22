@@ -7,8 +7,13 @@ import {handlePost, handleUpdates} from "./handler/routeHandlers.js"
 const __dirname = import.meta.dirname
 const PORT = 8000
 const server = http.createServer(async (req, res) => {
+
     try {
-        if(!req.url.startsWith("/api")) {
+        if (req.url === "/update") {
+        console.log("reached/update")
+        return await handleUpdates(req, res)
+    }
+        else if(!req.url.startsWith("/api")) {
         serveStatic(__dirname, req, res )
     } else if (req.url.startsWith("/api")) {
         sendResponse(res, 404, "application/json", JSON.stringify({error: "This website has no API's open to the public"})  )
@@ -20,9 +25,8 @@ const server = http.createServer(async (req, res) => {
         }
     }
     } catch (err) {
+        console.error(err)
 
-    } finally {
-        return await handleUpdates(req, res)
     }
     
 })
